@@ -1,3 +1,4 @@
+
 package il.cshaifasweng.OCSFMediatorExample.client;
 
 import il.cshaifasweng.OCSFMediatorExample.entities.GameState;
@@ -97,7 +98,9 @@ public class PrimaryController {
 		String host = hostField.getText().trim();
 
 		if (host.isEmpty()) {
-			connectionStatus.setText("Please enter a server address.");
+			connectionStatus.setText(
+					"Please enter a server address."
+			);
 			return;
 		}
 
@@ -146,6 +149,7 @@ public class PrimaryController {
 				}
 
 				Platform.runLater(() -> {
+
 					connectionStatus.setText(
 							"Connection failed. Check host and port."
 					);
@@ -169,9 +173,7 @@ public class PrimaryController {
 
 		} catch (IOException e) {
 
-			statusLabel.setText("Failed to send move.");
-
-			disableBoard();
+			showServerDisconnected();
 		}
 	}
 
@@ -243,5 +245,20 @@ public class PrimaryController {
 				button.setDisable(true);
 			}
 		}
+	}
+
+	@Subscribe
+	public void onServerDisconnected(
+			SimpleClient.ServerDisconnectedEvent event) {
+
+		Platform.runLater(() -> showServerDisconnected());
+	}
+
+	private void showServerDisconnected() {
+
+		statusLabel.setText("Connection to server lost.");
+		turnLabel.setText("Disconnected");
+
+		disableBoard();
 	}
 }

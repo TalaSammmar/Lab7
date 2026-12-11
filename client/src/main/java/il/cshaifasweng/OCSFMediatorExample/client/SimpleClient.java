@@ -1,3 +1,4 @@
+
 package il.cshaifasweng.OCSFMediatorExample.client;
 
 import org.greenrobot.eventbus.EventBus;
@@ -32,6 +33,19 @@ public class SimpleClient extends AbstractClient {
 		} else {
 			System.out.println(msg);
 		}
+	}
+
+	@Override
+	protected void connectionClosed() {
+		EventBus.getDefault().post(new ServerDisconnectedEvent());
+	}
+
+	@Override
+	protected void connectionException(Exception exception) {
+		System.err.println("Connection error: " + exception.getMessage());
+	}
+
+	public static class ServerDisconnectedEvent {
 	}
 
 	public static SimpleClient configureClient(String host, int port) {
